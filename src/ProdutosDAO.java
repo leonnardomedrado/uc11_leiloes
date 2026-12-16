@@ -54,6 +54,33 @@ public class ProdutosDAO {
     }
 
     /**
+     * Consulta somente os produtos cujo status atual e "Vendido".
+     *
+     * @return lista de produtos vendidos, ordenada pelo identificador
+     * @throws SQLException quando a consulta ao banco falhar
+     */
+    public ArrayList<ProdutosDTO> listarProdutosVendidos() throws SQLException {
+        String sql = "SELECT id, nome, valor, status FROM produtos WHERE status = ? ORDER BY id";
+        ArrayList<ProdutosDTO> vendidos = new ArrayList<>();
+
+        try (Connection conn = new conectaDAO().connectDB();
+             PreparedStatement prep = conn.prepareStatement(sql)) {
+            prep.setString(1, "Vendido");
+            try (ResultSet resultset = prep.executeQuery()) {
+                while (resultset.next()) {
+                    ProdutosDTO produto = new ProdutosDTO();
+                    produto.setId(resultset.getInt("id"));
+                    produto.setNome(resultset.getString("nome"));
+                    produto.setValor(resultset.getInt("valor"));
+                    produto.setStatus(resultset.getString("status"));
+                    vendidos.add(produto);
+                }
+            }
+        }
+        return vendidos;
+    }
+
+    /**
      * Marca como vendido um produto que ainda esteja disponivel.
      * Esta operacao atende ao botao Vender da tela de listagem.
      *
