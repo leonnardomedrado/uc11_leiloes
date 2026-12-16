@@ -27,9 +27,29 @@ public class ProdutosDAO {
             return prep.executeUpdate() == 1;
         }
     }
-    
-    public ArrayList<ProdutosDTO> listarProdutos(){
-        
+
+    /**
+     * Consulta todos os produtos cadastrados, incluindo os respectivos status.
+     *
+     * @return lista de produtos ordenada pelo identificador
+     * @throws SQLException quando a consulta falhar
+     */
+    public ArrayList<ProdutosDTO> listarProdutos() throws SQLException {
+        String sql = "SELECT id, nome, valor, status FROM produtos ORDER BY id";
+        ArrayList<ProdutosDTO> listagem = new ArrayList<>();
+
+        try (Connection conn = new conectaDAO().connectDB();
+             PreparedStatement prep = conn.prepareStatement(sql);
+             ResultSet resultset = prep.executeQuery()) {
+            while (resultset.next()) {
+                ProdutosDTO produto = new ProdutosDTO();
+                produto.setId(resultset.getInt("id"));
+                produto.setNome(resultset.getString("nome"));
+                produto.setValor(resultset.getInt("valor"));
+                produto.setStatus(resultset.getString("status"));
+                listagem.add(produto);
+            }
+        }
         return listagem;
     }
     

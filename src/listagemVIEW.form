@@ -165,7 +165,7 @@
     </Component>
     <Component class="javax.swing.JButton" name="btnVendas">
       <Properties>
-        <Property name="text" type="java.lang.String" value="Consultar Vendas"/>
+        <Property name="text" type="java.lang.String" value="Atualizar lista"/>
       </Properties>
       <Events>
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnVendasActionPerformed"/>
