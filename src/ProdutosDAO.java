@@ -52,9 +52,23 @@ public class ProdutosDAO {
         }
         return listagem;
     }
-    
-    
-    
-        
-}
 
+    /**
+     * Marca como vendido um produto que ainda esteja disponivel.
+     * Esta operacao atende ao botao Vender da tela de listagem.
+     *
+     * @param id identificador do produto
+     * @return true quando o status foi atualizado
+     * @throws SQLException quando a atualizacao falhar
+     */
+    public boolean venderProduto(int id) throws SQLException {
+        String sql = "UPDATE produtos SET status = ? WHERE id = ? AND status = ?";
+        try (Connection conn = new conectaDAO().connectDB();
+             PreparedStatement prep = conn.prepareStatement(sql)) {
+            prep.setString(1, "Vendido");
+            prep.setInt(2, id);
+            prep.setString(3, "A Venda");
+            return prep.executeUpdate() == 1;
+        }
+    }
+}
