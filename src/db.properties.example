@@ -1,0 +1,4 @@
+# Copie este arquivo como db.properties e informe a senha local do MySQL.
+db.url=jdbc:mysql://localhost:3306/uc11?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true&useUnicode=true&characterEncoding=UTF-8
+db.user=root
+db.password=

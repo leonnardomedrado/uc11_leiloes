@@ -1,33 +1,42 @@
-
+import java.io.IOException;
+import java.io.InputStream;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
-import javax.swing.JOptionPane;
-
-
-
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+import java.util.Properties;
 
 /**
- *
- * @author Adm
+ * Centraliza a abertura de conexoes JDBC com o banco uc11.
+ * As credenciais sao carregadas de db.properties, que deve permanecer local.
  */
 public class conectaDAO {
-    
-    public Connection connectDB(){
-        Connection conn = null;
-        
-        try {
-        
-            conn = DriverManager.getConnection("jdbc:mysql://localhost/uc11?user=root&password=587916");
-            
-        } catch (SQLException erro){
-            JOptionPane.showMessageDialog(null, "Erro ConectaDAO" + erro.getMessage());
+
+    /**
+     * Abre uma conexao com o MySQL usando as propriedades locais do projeto.
+     *
+     * @return conexao JDBC aberta
+     * @throws SQLException quando o arquivo de configuracao estiver ausente,
+     *                      incompleto ou o MySQL nao aceitar a conexao
+     */
+    public Connection connectDB() throws SQLException {
+        Properties properties = new Properties();
+        try (InputStream input = conectaDAO.class.getResourceAsStream("/db.properties")) {
+            if (input == null) {
+                throw new SQLException("Arquivo db.properties nao encontrado. Copie db.properties.example para db.properties.");
+            }
+            properties.load(input);
+        } catch (IOException ex) {
+            throw new SQLException("Nao foi possivel ler db.properties.", ex);
         }
-        return conn;
+
+        String url = properties.getProperty("db.url", "").trim();
+        String user = properties.getProperty("db.user", "root").trim();
+        String password = properties.getProperty("db.password", "587916");
+
+        if (url.isEmpty() || user.isEmpty()) {
+            throw new SQLException("Configure db.url e db.user no arquivo db.properties.");
+        }
+
+        return DriverManager.getConnection(url, user, password);
     }
-    
 }
