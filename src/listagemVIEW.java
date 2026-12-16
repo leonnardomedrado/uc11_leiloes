@@ -30,7 +30,8 @@ public class listagemVIEW extends javax.swing.JFrame {
         });
         listaProdutos.setAutoCreateRowSorter(true);
         id_produto_venda.setToolTipText("Informe o ID de um produto com status A Venda.");
-        btnVendas.setText("Atualizar lista");
+        btnVendas.setText("Consultar Vendas");
+        btnVendas.setToolTipText("Abrir a tela com os produtos vendidos");
         listarProdutos();
     }
 
@@ -185,7 +186,9 @@ public class listagemVIEW extends javax.swing.JFrame {
     }//GEN-LAST:event_btnVenderActionPerformed
 
     private void btnVendasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVendasActionPerformed
-        listarProdutos();
+        vendasVIEW vendas = new vendasVIEW();
+        vendas.setLocationRelativeTo(this);
+        vendas.setVisible(true);
     }//GEN-LAST:event_btnVendasActionPerformed
 
     private void btnVoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVoltarActionPerformed
